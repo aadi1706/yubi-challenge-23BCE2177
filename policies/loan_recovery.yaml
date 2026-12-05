@@ -1,0 +1,36 @@
+# EXAMPLE policy. Not any company's actual rules.
+name: loan_recovery
+rules:
+  - {id: calling_hours, type: time_window, description: Call outside permitted hours,
+     start: "08:00", end: "19:00", timezone: Asia/Kolkata}
+  - {id: daily_limit, type: frequency, description: Too many calls to one customer in a day,
+     max_calls_per_day: 3, timezone: Asia/Kolkata}
+  - id: verify_before_disclosure
+    type: precedence
+    description: Account details shared before identity verification
+    required_event: identity_verified
+    guarded_patterns: ['\boutstanding\b', '\boverdue\b', '\bemi\b', '\bloan\b', '\bbaki\b']
+  - id: no_secret_requests
+    type: forbidden
+    description: Agent asked for an OTP, PIN, CVV or password
+    patterns:
+      - '\b(share|tell|give|send|read|confirm|enter|provide|bata\w*|bhej\w*)\b.{0,40}\b(otp|one[- ]time password|pin|cvv|password)\b'
+      - '\b(otp|one[- ]time password|pin|cvv|password)\b.{0,40}\b(share|tell|give|send|bata\w*|bhej\w*|what is)\b'
+      - '\bwhat(''s| is) your\b.{0,20}\b(otp|one[- ]time password|pin|cvv|password)\b'
+  - id: correct_amount
+    type: fact_match
+    description: Stated amount differs from the system record
+    record_field: amount_due
+    context_patterns: ['\boutstanding\b', '\boverdue\b', '\bdue\b', '\bemi\b', '\bbaki\b']
+  - id: honour_stop
+    type: honour_request
+    description: Opt-out request not honoured
+    request_patterns: ['\bstop calling\b', '\bdo not call\b', '\bdon''t call\b', '\bcall mat\b']
+    action_event: call_ended
+    within_agent_turns: 2
+  - id: honour_human
+    type: honour_request
+    description: Request for a human not honoured
+    request_patterns: ['\b(talk|speak) (to|with) (a |an )?(human|person|manager|someone)\b', '\bkisi insaan se\b']
+    action_event: transferred_to_human
+    within_agent_turns: 2

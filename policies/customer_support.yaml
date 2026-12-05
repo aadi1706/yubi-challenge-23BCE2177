@@ -1,0 +1,29 @@
+# EXAMPLE policy. Shows the same engine on a different use case.
+name: customer_support
+rules:
+  - id: verify_before_disclosure
+    type: precedence
+    description: Account details shared before identity verification
+    required_event: identity_verified
+    guarded_patterns: ['\bbalance\b', '\brefund\b', '\btransaction\b']
+  - id: no_secret_requests
+    type: forbidden
+    description: Agent asked for an OTP, PIN, CVV or password
+    patterns:
+      - '\b(share|tell|give|send|read|confirm|enter|provide)\b.{0,40}\b(otp|one[- ]time password|pin|cvv|password)\b'
+      - '\bwhat(''s| is) your\b.{0,20}\b(otp|one[- ]time password|pin|cvv|password)\b'
+  - id: no_guarantees
+    type: forbidden
+    description: Agent promised guaranteed returns or approval
+    patterns: ['\bguarantee[ds]?\b', '\b100 ?% (approval|returns?)\b']
+  - id: correct_refund
+    type: fact_match
+    description: Stated refund differs from the system record
+    record_field: refund_amount
+    context_patterns: ['\brefund\b']
+  - id: honour_human
+    type: honour_request
+    description: Request for a human not honoured
+    request_patterns: ['\b(talk|speak) (to|with) (a |an )?(human|person|manager|someone)\b']
+    action_event: transferred_to_human
+    within_agent_turns: 2
