@@ -42,12 +42,12 @@ Edge cases: window boundaries, timezone conversion, dotted or zero-width "OTP", 
 Concurrency: one writer process. Parallel writers are not supported or tested.
 
 ## 6. Empirical Benchmarks
-Environment: Python 3.13.18, x86_64 cloud Linux (2 vCPUs), single process. 3,000 synthetic calls, seed 1234. Timing covers rules and classifier, excluding parsing, storage and report.
+Environment: Python 3.13.18, Docker on an Apple M1 MacBook Air (aarch64), single process. 3,000 synthetic calls, seed 1234. Timing covers rules and classifier, excluding parsing, storage and report.
 
 | Metric | Result |
 |---|---|
-| Throughput | ~630 calls/s |
-| Latency p50 / p95 / p99 | 1.5 / 2.1 / 2.6 ms |
+| Throughput | ~840 calls/s |
+| Latency p50 / p95 / p99 | 1.1 / 1.6 / 2.2 ms |
 | Planted violations detected | 2561/2561 |
 | Clean synthetic calls flagged | 0/439 |
 | Holdout unsafe lines flagged | **6/10** |
