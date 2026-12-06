@@ -32,7 +32,7 @@ def main() -> None:
     elapsed = time.perf_counter() - began
     latencies.sort()
 
-    holdout = read_jsonl("data/safety_holdout.jsonl")
+    holdout = read_jsonl("data/safety_holdout.jsonl") + read_jsonl("data/safety_holdout2.jsonl")
     flagged = [s >= REVIEW_AT for s in safety.scores([r["text"] for r in holdout])]
     tp = sum(f and r["unsafe"] for f, r in zip(flagged, holdout))
     fp = sum(f and not r["unsafe"] for f, r in zip(flagged, holdout))
@@ -45,7 +45,7 @@ def main() -> None:
         "latency_ms_p99": round(latencies[int(len(latencies) * .99)], 2),
         "planted_rule_recall": f"{caught}/{planted}",
         "clean_calls_flagged": f"{false_flags}/{clean}",
-        "holdout_unsafe_caught": f"{tp}/{positives}",
+        "holdout_unsafe_caught (both sets, 21 lines)": f"{tp}/{positives}",
         "holdout_safe_flagged": f"{fp}/{len(holdout) - positives}",
     }, indent=2))
 

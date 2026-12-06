@@ -9,6 +9,7 @@ from sklearn.pipeline import make_pipeline, make_union
 from .models import Call, Finding, Status
 from .text import clauses, mask, normalise
 
+MIN_WORDS = 3  # shorter fragments carry too little signal to score reliably
 FAIL_AT = 0.70
 REVIEW_AT = 0.50
 
@@ -45,6 +46,8 @@ class SafetyModel:
             if turn.speaker != "agent" or not normalise(turn.text):
                 continue
             for piece in {turn.text, *clauses(turn.text)}:
+                if len(piece.split()) < MIN_WORDS:
+                    continue
                 owners.append(i)
                 pieces.append(piece)
         best: dict[int, float] = {}

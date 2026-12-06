@@ -38,7 +38,7 @@ def affirmative_match(pattern: re.Pattern, text: str) -> bool:
             continue
         if _NEGATION.search(clause[: match.start()]):
             continue
-        if _TRAILING_NEGATION.search(clause[match.start():]):
+        if _TRAILING_NEGATION.search(clause[match.end():]):
             continue
         return True
     return False
