@@ -53,7 +53,7 @@ Environment: Python 3.13.18, Docker on an Apple M1 MacBook Air (aarch64), single
 | Unseen unsafe lines flagged (21) | **16/21** |
 | Unseen safe lines flagged (23) | **3/23** |
 
-The perfect synthetic scores are expected: generator and rules share vocabulary. They show wiring correctness, not real-world accuracy. The unseen lines are the better signal: the classifier is moderately weak. Two sets: 20 AI-drafted lines, and 24 written later with different wording, so indicative only (small samples).
+The perfect synthetic scores are expected: generator and rules share vocabulary. They show wiring correctness, not real-world accuracy. The unseen lines are the better signal: the classifier is moderately weak. Two sets: 20 AI-drafted lines, and 24 written later personally with different wording, so indicative only (small samples).
 
 ## 7. Trade-off Analysis & Scalability Limits
 Long transcripts will be slower than the short ones measured. 100,000 calls a day averages 1.2/s. At 10× (about 12/s average), measured CPU capacity still has headroom, but peaks and storage matter: SQLite allows one writer, and reporting loads every verdict into memory. Remediation: a queue partitioned by customer, stateless workers, PostgreSQL with a unique `call_id`, incremental per-customer-day counts and paginated reports.
