@@ -61,7 +61,7 @@ Long transcripts will be slower than the short ones measured. 100,000 calls a da
 Limits: text only (no speech-recognition errors or tone); verification relies on platform events; only agent speech is safety-scored; regex rules can be evaded by paraphrase. Next: labelled real transcripts, then an LLM second opinion for REVIEW cases.
 
 ## 8. AI Assistance Audit Log
-**Tool:** Claude (Anthropic, Claude Sonnet 5.5) drafted the design, code, tests, synthetic data and this write-up.
+**Tool:** Claude (Anthropic, Claude Sonnet 5.5) helped in designing the architecture, debugging code, running tests, generating synthetic data and assisted with this write-up.
 
 Flaws in its first version, found by adversarial probing and regression-tested:
 1. **Silent pass:** the clause splitter broke at "Rs.", so a wrong amount passed. Fix: normalise "Rs.".
