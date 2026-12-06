@@ -2,7 +2,7 @@
 **Candidate Name:** Aadi Rawat
 **Institution & Roll Identifier:** VIT Vellore | 23BCE2177
 **GitHub Repository Link:** https://github.com/aadi1706/yubi-challenge-23BCE2177
-**Target Commit Hash:** TODO_SHA
+**Target Commit Hash:** a6d40cabfba0829c6e3f93bbeec74e876d67c117
 
 ## 1. Problem Definition
 Autonomous voice agents make about 100,000 calls a day. Manual review covers only a sample. Every call needs an automatic, explainable check for policy violations and safety breaches, and uncertain cases must reach a human.
